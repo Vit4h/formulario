@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Empleados</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <section class="form-panel" aria-label="Formulario de registro">
+      <article class="form-card">
+        <h2>Nuevo empleado</h2>
+        <p class="subtitle">Complete todos los campos para registrar al empleado.</p>
+
+        <form id="employeeForm" novalidate>
+          <div class="field">
+            <label for="fullName">Nombre completo</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Ej. Ana Perez" />
+            <p class="error" id="fullNameError"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electronico</label>
+            <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" />
+            <p class="error" id="emailError"></p>
+          </div>
+
+          <div class="field">
+            <label for="age">Edad</label>
+            <input type="number" id="age" name="age" min="18" max="65" placeholder="18" />
+            <p class="error" id="ageError"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Contrasena</label>
+            <input type="password" id="password" name="password" placeholder="Minimo 8 caracteres" />
+            <p class="error" id="passwordError"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirmar contrasena</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita la contrasena" />
+            <p class="error" id="confirmPasswordError"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Genero</legend>
+            <div class="radio-group">
+              <label class="radio-item" for="male">
+                <input type="radio" id="male" name="gender" value="Masculino" /> Masculino
+              </label>
+              <label class="radio-item" for="female">
+                <input type="radio" id="female" name="gender" value="Femenino" /> Femenino
+              </label>
+            </div>
+            <p class="error" id="genderError"></p>
+          </fieldset>
+
+          <div class="field">
+            <div class="terms-row">
+              <label class="checkbox-item" for="terms">
+                <input type="checkbox" id="terms" name="terms" /> Acepto terminos y condiciones
+              </label>
+              <button type="button" class="terms-link" id="openTerms">Ver terminos y condiciones</button>
+            </div>
+            <p class="error" id="termsError"></p>
+          </div>
+
+          <button type="submit">Registrar</button>
+          <p class="success-msg" id="successMsg"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="terms-modal" id="termsModal" aria-labelledby="termsTitle">
+    <div class="terms-modal__header">
+      <h3 id="termsTitle">Terminos y condiciones</h3>
+      <button type="button" class="terms-close" id="closeTerms" aria-label="Cerrar">X</button>
+    </div>
+    <div class="terms-modal__body">
+      <p>Al registrar un empleado, confirma que la informacion proporcionada es veridica y esta actualizada.</p>
+      <p>Los datos seran utilizados unicamente para procesos internos de contratacion, administracion y gestion de recursos humanos.</p>
+      <p>El acceso a la informacion quedara restringido al personal autorizado y se aplicaran politicas de confidencialidad.</p>
+    </div>
+    <div class="terms-modal__footer">
+      <button type="button" class="terms-accept" id="acceptTerms">Entendido</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
