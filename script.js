@@ -11,9 +11,32 @@ const termsModal = document.getElementById("termsModal");
 const openTerms = document.getElementById("openTerms");
 const closeTerms = document.getElementById("closeTerms");
 const acceptTerms = document.getElementById("acceptTerms");
+const browserInfo = document.getElementById("browserInfo");
 
 const nameRegex = /^[A-Za-z]+(?:\s+[A-Za-z]+)+$/;
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+function detectBrowser() {
+  const ua = navigator.userAgent;
+
+  if (ua.includes("Edg/")) return "Microsoft Edge";
+  if (ua.includes("OPR/") || ua.includes("Opera")) return "Opera";
+  if (ua.includes("Chrome/") && !ua.includes("Edg/") && !ua.includes("OPR/")) return "Google Chrome";
+  if (ua.includes("Firefox/")) return "Mozilla Firefox";
+  if (ua.includes("Safari/") && !ua.includes("Chrome/")) return "Safari";
+
+  return "Navegador no identificado";
+}
+
+function showBrowserInfo() {
+  const browserName = detectBrowser();
+
+  if (browserInfo) {
+    browserInfo.textContent = "Navegador en uso: " + browserName;
+  }
+
+  alert("Estas usando: " + browserName);
+}
 
 function setError(fieldId, message) {
   document.getElementById(fieldId).textContent = message;
@@ -151,3 +174,5 @@ document.addEventListener("keydown", (event) => {
     closeTermsModal();
   }
 });
+
+showBrowserInfo();
